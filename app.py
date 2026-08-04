@@ -37,3 +37,11 @@ async def private_scoped(claims: dict = Depends(auth0.require_auth(scopes="read:
         "user_id": claims.get("sub")
     }
 
+@app.get("/api/profile")
+async def profile(claims: dict = Depends(auth0.require_auth())):
+    return {
+        "user_id": claims.get("sub"),
+        "email": claims.get("email"),
+        "permissions": claims.get("permissions", []),
+        "custom_claim": claims.get("https://my-fastapi-api.com/roles")
+    }

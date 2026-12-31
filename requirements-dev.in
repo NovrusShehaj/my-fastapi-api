@@ -1,0 +1,5 @@
+-c requirements.txt
+-r requirements.in
+httpx
+pytest
+ruff
